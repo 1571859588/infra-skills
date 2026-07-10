@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "repository": "open-infra-skills/infra-skills",
+  "skills": [
+    {
+      "name": "optimize-musa-training",
+      "category": "accelerators",
+      "description": "Profile, benchmark, debug, and optimize AI training workloads on Moore Threads MUSA GPUs while preserving numerical behavior. Use for Torch MUSA, MTT GPUs, mthreads-gmi, Moore Perf System (msys), Moore Perf Compute (mcu), MFU/HFU, FlashAttention/FA2, SDPA, torch.compile, FSDP/FSDP2, MCCL, distributed hangs, low-batch utilization, kernel launch or transfer overhead, memory pressure, and CUDA-to-MUSA performance migration.",
+      "path": "skills/accelerators/optimize-musa-training"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: Skill request
+description: Propose a reusable AI infrastructure workflow for the library.
+title: "[Skill]: "
+labels:
+  - enhancement
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Infrastructure problem
+      placeholder: Diagnose low utilization in multi-node FSDP training
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Suggested category
+      options:
+        - accelerators
+        - distributed-training
+        - inference-serving
+        - compilers-kernels
+        - data-storage
+        - observability-benchmarking
+        - cluster-operations
+        - unsure
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Desired workflow
+      description: Describe inputs, decisions, evidence, outputs, and correctness checks.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public references
+      description: Link primary documentation, public code, or papers that can support the skill.

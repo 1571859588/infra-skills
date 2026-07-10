@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize MUSA Training"
+  short_description: "Profile and optimize Moore Threads MUSA training"
+  default_prompt: "Use $optimize-musa-training to profile and optimize a Moore Threads MUSA training workload while preserving correctness."

@@ -1,0 +1,16 @@
+{
+  "name": "@open-infra-skills/infra-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open, portable agent skills for AI infrastructure engineering.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "catalog": "python scripts/build_catalog.py",
+    "catalog:check": "python scripts/build_catalog.py --check",
+    "validate": "python scripts/validate_repo.py",
+    "test": "npm run validate && npm run catalog:check"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
