@@ -10,3 +10,6 @@ node_modules/
 Thumbs.db
 *.tmp
 *.log
+
+# Local personal progress notes (author-only, not part of the repository)
+PROGRESS.md

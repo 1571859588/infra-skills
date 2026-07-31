@@ -25,3 +25,5 @@ jobs:
           node-version: "20"
       - name: Validate skills and catalog
         run: npm test
+      - name: Run Python helper tests
+        run: python -m unittest discover -s tests -p 'test_*.py' --verbose

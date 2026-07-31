@@ -8,7 +8,8 @@
     "catalog": "python scripts/build_catalog.py",
     "catalog:check": "python scripts/build_catalog.py --check",
     "validate": "python scripts/validate_repo.py",
-    "test": "npm run validate && npm run catalog:check"
+    "test:py": "python -m unittest discover -s tests -p 'test_*.py'",
+    "test": "npm run validate && npm run catalog:check && npm run test:py"
   },
   "engines": {
     "node": ">=20"

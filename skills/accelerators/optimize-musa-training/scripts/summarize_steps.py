@@ -83,6 +83,8 @@ def main() -> int:
     args = build_parser().parse_args()
     if args.skip_first < 0 or (args.take is not None and args.take < 1):
         raise SystemExit("--skip-first must be non-negative and --take must be positive")
+    if args.global_batch is not None and args.global_batch <= 0:
+        raise SystemExit("--global-batch must be a positive number")
     missing = [str(path) for path in args.logs if not path.is_file()]
     if missing:
         raise SystemExit("missing log files: " + ", ".join(missing))
