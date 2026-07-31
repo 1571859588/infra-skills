@@ -19,6 +19,8 @@ AI infrastructure work is full of environment-specific details, expensive experi
 | Skill | Category | What it helps with |
 | --- | --- | --- |
 | [`optimize-musa-training`](skills/accelerators/optimize-musa-training/SKILL.md) | Accelerators | Profile, debug, and optimize AI training on Moore Threads MUSA GPUs, including MFU/HFU, Moore Perf, FA2, `torch.compile`, FSDP, MCCL, and kernel-level analysis. |
+| [`validate-training-correctness`](skills/training/validate-training-correctness/SKILL.md) | Training | Prove a training run is numerically trustworthy before trusting a new accelerator, framework, or code change: layered validation, fair A/B, evidence table, and vendor handoff. |
+| [`measure-and-profile-training`](skills/observability/measure-and-profile-training/SKILL.md) | Observability | Quantify accelerator utilization (MFU/HFU) and locate the real bottleneck (compute vs bandwidth vs comm) with stable timing and a Roofline read, before optimizing. |
 
 The machine-readable catalog is available in [`catalog.json`](catalog.json).
 

@@ -7,6 +7,18 @@
       "category": "accelerators",
       "description": "Profile, benchmark, debug, and optimize AI training workloads on Moore Threads MUSA GPUs while preserving numerical behavior. Use for Torch MUSA, MTT GPUs, mthreads-gmi, Moore Perf System (msys), Moore Perf Compute (mcu), MFU/HFU, FlashAttention/FA2, SDPA, torch.compile, FSDP/FSDP2, MCCL, distributed hangs, low-batch utilization, kernel launch or transfer overhead, memory pressure, and CUDA-to-MUSA performance migration.",
       "path": "skills/accelerators/optimize-musa-training"
+    },
+    {
+      "name": "measure-and-profile-training",
+      "category": "observability",
+      "description": "Measure and profile a model training run to quantify accelerator utilization and locate the real bottleneck before optimizing. Use when you need MFU/HFU, stable step-time measurement, framework-level instrumentation, or a Roofline explanation of why a model is compute- or bandwidth-bound. Trigger terms: \"what is my MFU\", \"measure GPU/MUSA utilization\", \"profile training step\", \"why is training slow\", \"Roofline\", \"bottleneck analysis\", \"HFU vs MFU\".",
+      "path": "skills/observability/measure-and-profile-training"
+    },
+    {
+      "name": "validate-training-correctness",
+      "category": "training",
+      "description": "Validate the numerical correctness of a model training run before trusting a new accelerator, framework, or code change. Use when you need a numerical-equivalence check, regression test, fair A/B comparison, vendor handoff report, or to reproduce and explain a divergence. Trigger terms: \"is the run correct\", \"numerical equivalence\", \"A/B test training\", \"training regression\", \"vendor handoff\", \"reproduce divergence\", \"correctness gate\".",
+      "path": "skills/training/validate-training-correctness"
     }
   ]
 }
