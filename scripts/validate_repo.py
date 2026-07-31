@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 import sys
@@ -52,6 +53,41 @@ def check_sensitive_content(path: Path, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(REPO_ROOT)}: possible {label}")
 
 
+def check_catalog(skills: list, errors: list[str], repo_root: Path = REPO_ROOT) -> None:
+    catalog_path = repo_root / "catalog.json"
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        errors.append(f"catalog.json: cannot read or parse ({exc})")
+        return
+
+    entries = catalog.get("skills", [])
+    expected = {f"skills/{skill.category}/{skill.directory.name}" for skill in skills}
+    seen_dirs: set[str] = set()
+    for entry in entries:
+        name = entry.get("name", "")
+        category = entry.get("category", "")
+        directory = entry.get("path") or entry.get("dir") or entry.get("dir_path") or ""
+        if not name or not NAME_RE.fullmatch(name):
+            errors.append(f"catalog.json: skill entry name {name!r} must use lowercase kebab-case")
+            continue
+        if not category or not NAME_RE.fullmatch(category):
+            errors.append(f"catalog.json: skill {name!r} category must use lowercase kebab-case")
+        if not entry.get("description"):
+            errors.append(f"catalog.json: skill {name!r} is missing a description")
+        if not directory:
+            errors.append(f"catalog.json: skill {name!r} is missing dir")
+            continue
+        if directory in seen_dirs:
+            errors.append(f"catalog.json: duplicate path {directory!r}")
+        seen_dirs.add(directory)
+        if directory not in expected:
+            errors.append(f"catalog.json: lists {directory!r} but no matching SKILL.md found on disk")
+
+    for missing in sorted(expected - seen_dirs):
+        errors.append(f"catalog.json: missing entry for {missing!r} present on disk")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -96,6 +132,8 @@ def main() -> int:
                 compile(script.read_text(encoding="utf-8"), str(script), "exec")
             except SyntaxError as exc:
                 errors.append(f"{script.relative_to(REPO_ROOT)}: Python syntax error: {exc}")
+
+    check_catalog(skills, errors, REPO_ROOT)
 
     text_extensions = {".md", ".py", ".json", ".yaml", ".yml", ".toml", ".txt"}
     for path in REPO_ROOT.rglob("*"):
